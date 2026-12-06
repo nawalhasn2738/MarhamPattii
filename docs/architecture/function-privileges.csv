@@ -1,0 +1,981 @@
+schema,function,identity_arguments,security_definer,anon,authenticated,service_role,PUBLIC,extension,target
+auth,email,,False,True,True,True,True,,False
+auth,jwt,,False,True,True,True,True,,False
+auth,role,,False,True,True,True,True,,False
+auth,uid,,False,True,True,True,True,,False
+extensions,armor,bytea,False,True,True,True,True,pgcrypto,False
+extensions,armor,"bytea, text[], text[]",False,True,True,True,True,pgcrypto,False
+extensions,crypt,"text, text",False,True,True,True,True,pgcrypto,False
+extensions,dearmor,text,False,True,True,True,True,pgcrypto,False
+extensions,decrypt,"bytea, bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,decrypt_iv,"bytea, bytea, bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,digest,"bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,digest,"text, text",False,True,True,True,True,pgcrypto,False
+extensions,encrypt,"bytea, bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,encrypt_iv,"bytea, bytea, bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,gen_random_bytes,integer,False,True,True,True,True,pgcrypto,False
+extensions,gen_random_uuid,,False,True,True,True,True,pgcrypto,False
+extensions,gen_salt,text,False,True,True,True,True,pgcrypto,False
+extensions,gen_salt,"text, integer",False,True,True,True,True,pgcrypto,False
+extensions,grant_pg_cron_access,,False,True,True,True,True,,False
+extensions,grant_pg_graphql_access,,False,True,True,True,True,,False
+extensions,grant_pg_net_access,,False,True,True,True,True,,False
+extensions,hmac,"bytea, bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,hmac,"text, text, text",False,True,True,True,True,pgcrypto,False
+extensions,pg_stat_statements,"showtext boolean, OUT userid oid, OUT dbid oid, OUT toplevel boolean, OUT queryid bigint, OUT query text, OUT plans bigint, OUT total_plan_time double precision, OUT min_plan_time double precision, OUT max_plan_time double precision, OUT mean_plan_time double precision, OUT stddev_plan_time double precision, OUT calls bigint, OUT total_exec_time double precision, OUT min_exec_time double precision, OUT max_exec_time double precision, OUT mean_exec_time double precision, OUT stddev_exec_time double precision, OUT rows bigint, OUT shared_blks_hit bigint, OUT shared_blks_read bigint, OUT shared_blks_dirtied bigint, OUT shared_blks_written bigint, OUT local_blks_hit bigint, OUT local_blks_read bigint, OUT local_blks_dirtied bigint, OUT local_blks_written bigint, OUT temp_blks_read bigint, OUT temp_blks_written bigint, OUT shared_blk_read_time double precision, OUT shared_blk_write_time double precision, OUT local_blk_read_time double precision, OUT local_blk_write_time double precision, OUT temp_blk_read_time double precision, OUT temp_blk_write_time double precision, OUT wal_records bigint, OUT wal_fpi bigint, OUT wal_bytes numeric, OUT jit_functions bigint, OUT jit_generation_time double precision, OUT jit_inlining_count bigint, OUT jit_inlining_time double precision, OUT jit_optimization_count bigint, OUT jit_optimization_time double precision, OUT jit_emission_count bigint, OUT jit_emission_time double precision, OUT jit_deform_count bigint, OUT jit_deform_time double precision, OUT stats_since timestamp with time zone, OUT minmax_stats_since timestamp with time zone",False,True,True,True,True,pg_stat_statements,False
+extensions,pg_stat_statements_info,"OUT dealloc bigint, OUT stats_reset timestamp with time zone",False,True,True,True,True,pg_stat_statements,False
+extensions,pg_stat_statements_reset,"userid oid, dbid oid, queryid bigint, minmax_only boolean",False,False,False,False,False,pg_stat_statements,False
+extensions,pgp_armor_headers,"text, OUT key text, OUT value text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_key_id,bytea,False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_decrypt,"bytea, bytea",False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_decrypt,"bytea, bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_decrypt,"bytea, bytea, text, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_decrypt_bytea,"bytea, bytea",False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_decrypt_bytea,"bytea, bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_decrypt_bytea,"bytea, bytea, text, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_encrypt,"text, bytea",False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_encrypt,"text, bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_encrypt_bytea,"bytea, bytea",False,True,True,True,True,pgcrypto,False
+extensions,pgp_pub_encrypt_bytea,"bytea, bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_sym_decrypt,"bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_sym_decrypt,"bytea, text, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_sym_decrypt_bytea,"bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_sym_decrypt_bytea,"bytea, text, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_sym_encrypt,"text, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_sym_encrypt,"text, text, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_sym_encrypt_bytea,"bytea, text",False,True,True,True,True,pgcrypto,False
+extensions,pgp_sym_encrypt_bytea,"bytea, text, text",False,True,True,True,True,pgcrypto,False
+extensions,pgrst_ddl_watch,,False,True,True,True,True,,False
+extensions,pgrst_drop_watch,,False,True,True,True,True,,False
+extensions,set_graphql_placeholder,,False,True,True,True,True,,False
+extensions,uuid_generate_v1,,False,True,True,True,True,uuid-ossp,False
+extensions,uuid_generate_v1mc,,False,True,True,True,True,uuid-ossp,False
+extensions,uuid_generate_v3,"namespace uuid, name text",False,True,True,True,True,uuid-ossp,False
+extensions,uuid_generate_v4,,False,True,True,True,True,uuid-ossp,False
+extensions,uuid_generate_v5,"namespace uuid, name text",False,True,True,True,True,uuid-ossp,False
+extensions,uuid_nil,,False,True,True,True,True,uuid-ossp,False
+extensions,uuid_ns_dns,,False,True,True,True,True,uuid-ossp,False
+extensions,uuid_ns_oid,,False,True,True,True,True,uuid-ossp,False
+extensions,uuid_ns_url,,False,True,True,True,True,uuid-ossp,False
+extensions,uuid_ns_x500,,False,True,True,True,True,uuid-ossp,False
+public,_can_accept_target_request,p_request_id uuid,True,False,False,False,False,,True
+public,_postgis_deprecate,"oldname text, newname text, version text",False,True,True,True,True,postgis,False
+public,_postgis_index_extent,"tbl regclass, col text",False,True,True,True,True,postgis,False
+public,_postgis_join_selectivity,"regclass, text, regclass, text, text",False,True,True,True,True,postgis,False
+public,_postgis_pgsql_version,,False,True,True,True,True,postgis,False
+public,_postgis_scripts_pgsql_version,,False,True,True,True,True,postgis,False
+public,_postgis_selectivity,"tbl regclass, att_name text, geom geometry, mode text",False,True,True,True,True,postgis,False
+public,_postgis_stats,"tbl regclass, att_name text, text",False,True,True,True,True,postgis,False
+public,_st_3ddfullywithin,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,_st_3ddwithin,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,_st_3dintersects,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_asgml,"integer, geometry, integer, integer, text, text",False,True,True,True,True,postgis,False
+public,_st_asx3d,"integer, geometry, integer, integer, text",False,True,True,True,True,postgis,False
+public,_st_bestsrid,geography,False,True,True,True,True,postgis,False
+public,_st_bestsrid,"geography, geography",False,True,True,True,True,postgis,False
+public,_st_contains,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_containsproperly,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_coveredby,"geog1 geography, geog2 geography",False,True,True,True,True,postgis,False
+public,_st_coveredby,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_covers,"geog1 geography, geog2 geography",False,True,True,True,True,postgis,False
+public,_st_covers,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_crosses,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_dfullywithin,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,_st_distancetree,"geography, geography",False,True,True,True,True,postgis,False
+public,_st_distancetree,"geography, geography, double precision, boolean",False,True,True,True,True,postgis,False
+public,_st_distanceuncached,"geography, geography",False,True,True,True,True,postgis,False
+public,_st_distanceuncached,"geography, geography, boolean",False,True,True,True,True,postgis,False
+public,_st_distanceuncached,"geography, geography, double precision, boolean",False,True,True,True,True,postgis,False
+public,_st_dwithin,"geog1 geography, geog2 geography, tolerance double precision, use_spheroid boolean",False,True,True,True,True,postgis,False
+public,_st_dwithin,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,_st_dwithinuncached,"geography, geography, double precision",False,True,True,True,True,postgis,False
+public,_st_dwithinuncached,"geography, geography, double precision, boolean",False,True,True,True,True,postgis,False
+public,_st_equals,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_expand,"geography, double precision",False,True,True,True,True,postgis,False
+public,_st_geomfromgml,"text, integer",False,True,True,True,True,postgis,False
+public,_st_intersects,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_linecrossingdirection,"line1 geometry, line2 geometry",False,True,True,True,True,postgis,False
+public,_st_longestline,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_maxdistance,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_orderingequals,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_overlaps,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_pointoutside,geography,False,True,True,True,True,postgis,False
+public,_st_sortablehash,geom geometry,False,True,True,True,True,postgis,False
+public,_st_touches,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,_st_voronoi,"g1 geometry, clip geometry, tolerance double precision, return_polygons boolean",False,True,True,True,True,postgis,False
+public,_st_within,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,accept_help_request,"p_request_id uuid, p_eta_minutes integer",True,False,True,False,False,,True
+public,addauth,text,False,True,True,True,True,postgis,False
+public,addgeometrycolumn,"catalog_name character varying, schema_name character varying, table_name character varying, column_name character varying, new_srid_in integer, new_type character varying, new_dim integer, use_typmod boolean",False,True,True,True,True,postgis,False
+public,addgeometrycolumn,"schema_name character varying, table_name character varying, column_name character varying, new_srid integer, new_type character varying, new_dim integer, use_typmod boolean",False,True,True,True,True,postgis,False
+public,addgeometrycolumn,"table_name character varying, column_name character varying, new_srid integer, new_type character varying, new_dim integer, use_typmod boolean",False,True,True,True,True,postgis,False
+public,admin_update_profile,"p_profile_id uuid, p_role text, p_verified boolean",True,False,True,False,False,,True
+public,array_to_halfvec,"double precision[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_halfvec,"integer[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_halfvec,"numeric[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_halfvec,"real[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_sparsevec,"double precision[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_sparsevec,"integer[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_sparsevec,"numeric[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_sparsevec,"real[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_vector,"double precision[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_vector,"integer[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_vector,"numeric[], integer, boolean",False,True,True,True,True,vector,False
+public,array_to_vector,"real[], integer, boolean",False,True,True,True,True,vector,False
+public,audit_help_request_change,,True,False,False,False,False,,True
+public,avg,halfvec,False,True,True,True,True,vector,False
+public,avg,vector,False,True,True,True,True,vector,False
+public,binary_quantize,halfvec,False,True,True,True,True,vector,False
+public,binary_quantize,vector,False,True,True,True,True,vector,False
+public,block_user,p_blocked_id uuid,True,False,True,False,False,,True
+public,box,box3d,False,True,True,True,True,postgis,False
+public,box,geometry,False,True,True,True,True,postgis,False
+public,box2d,box3d,False,True,True,True,True,postgis,False
+public,box2d,geometry,False,True,True,True,True,postgis,False
+public,box2d_in,cstring,False,True,True,True,True,postgis,False
+public,box2d_out,box2d,False,True,True,True,True,postgis,False
+public,box2df_in,cstring,False,True,True,True,True,postgis,False
+public,box2df_out,box2df,False,True,True,True,True,postgis,False
+public,box3d,box2d,False,True,True,True,True,postgis,False
+public,box3d,geometry,False,True,True,True,True,postgis,False
+public,box3d_in,cstring,False,True,True,True,True,postgis,False
+public,box3d_out,box3d,False,True,True,True,True,postgis,False
+public,box3dtobox,box3d,False,True,True,True,True,postgis,False
+public,bytea,geography,False,True,True,True,True,postgis,False
+public,bytea,geometry,False,True,True,True,True,postgis,False
+public,checkauth,"text, text",False,True,True,True,True,postgis,False
+public,checkauth,"text, text, text",False,True,True,True,True,postgis,False
+public,checkauthtrigger,,False,True,True,True,True,postgis,False
+public,contains_2d,"box2df, box2df",False,True,True,True,True,postgis,False
+public,contains_2d,"box2df, geometry",False,True,True,True,True,postgis,False
+public,contains_2d,"geometry, box2df",False,True,True,True,True,postgis,False
+public,cosine_distance,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,cosine_distance,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,cosine_distance,"vector, vector",False,True,True,True,True,vector,False
+public,create_help_request,"p_incident_type text, p_note text, p_location_mode text, p_area_label text, p_lat double precision, p_lng double precision",True,False,True,False,False,,True
+public,disablelongtransactions,,False,True,True,True,True,postgis,False
+public,dropgeometrycolumn,"catalog_name character varying, schema_name character varying, table_name character varying, column_name character varying",False,True,True,True,True,postgis,False
+public,dropgeometrycolumn,"schema_name character varying, table_name character varying, column_name character varying",False,True,True,True,True,postgis,False
+public,dropgeometrycolumn,"table_name character varying, column_name character varying",False,True,True,True,True,postgis,False
+public,dropgeometrytable,"catalog_name character varying, schema_name character varying, table_name character varying",False,True,True,True,True,postgis,False
+public,dropgeometrytable,"schema_name character varying, table_name character varying",False,True,True,True,True,postgis,False
+public,dropgeometrytable,table_name character varying,False,True,True,True,True,postgis,False
+public,enablelongtransactions,,False,True,True,True,True,postgis,False
+public,ensure_my_profile,p_full_name text,True,False,True,False,False,,True
+public,equals,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,escalate_open_requests,,True,False,False,True,False,,True
+public,find_srid,"character varying, character varying, character varying",False,True,True,True,True,postgis,False
+public,geog_brin_inclusion_add_value,"internal, internal, internal, internal",False,True,True,True,True,postgis,False
+public,geography,bytea,False,True,True,True,True,postgis,False
+public,geography,"geography, integer, boolean",False,True,True,True,True,postgis,False
+public,geography,geometry,False,True,True,True,True,postgis,False
+public,geography_analyze,internal,False,True,True,True,True,postgis,False
+public,geography_cmp,"geography, geography",False,True,True,True,True,postgis,False
+public,geography_distance_knn,"geography, geography",False,True,True,True,True,postgis,False
+public,geography_eq,"geography, geography",False,True,True,True,True,postgis,False
+public,geography_ge,"geography, geography",False,True,True,True,True,postgis,False
+public,geography_gist_compress,internal,False,True,True,True,True,postgis,False
+public,geography_gist_consistent,"internal, geography, integer",False,True,True,True,True,postgis,False
+public,geography_gist_decompress,internal,False,True,True,True,True,postgis,False
+public,geography_gist_distance,"internal, geography, integer",False,True,True,True,True,postgis,False
+public,geography_gist_penalty,"internal, internal, internal",False,True,True,True,True,postgis,False
+public,geography_gist_picksplit,"internal, internal",False,True,True,True,True,postgis,False
+public,geography_gist_same,"box2d, box2d, internal",False,True,True,True,True,postgis,False
+public,geography_gist_union,"bytea, internal",False,True,True,True,True,postgis,False
+public,geography_gt,"geography, geography",False,True,True,True,True,postgis,False
+public,geography_in,"cstring, oid, integer",False,True,True,True,True,postgis,False
+public,geography_le,"geography, geography",False,True,True,True,True,postgis,False
+public,geography_lt,"geography, geography",False,True,True,True,True,postgis,False
+public,geography_out,geography,False,True,True,True,True,postgis,False
+public,geography_overlaps,"geography, geography",False,True,True,True,True,postgis,False
+public,geography_recv,"internal, oid, integer",False,True,True,True,True,postgis,False
+public,geography_send,geography,False,True,True,True,True,postgis,False
+public,geography_spgist_choose_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geography_spgist_compress_nd,internal,False,True,True,True,True,postgis,False
+public,geography_spgist_config_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geography_spgist_inner_consistent_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geography_spgist_leaf_consistent_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geography_spgist_picksplit_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geography_typmod_in,cstring[],False,True,True,True,True,postgis,False
+public,geography_typmod_out,integer,False,True,True,True,True,postgis,False
+public,geom2d_brin_inclusion_add_value,"internal, internal, internal, internal",False,True,True,True,True,postgis,False
+public,geom3d_brin_inclusion_add_value,"internal, internal, internal, internal",False,True,True,True,True,postgis,False
+public,geom4d_brin_inclusion_add_value,"internal, internal, internal, internal",False,True,True,True,True,postgis,False
+public,geometry,box2d,False,True,True,True,True,postgis,False
+public,geometry,box3d,False,True,True,True,True,postgis,False
+public,geometry,bytea,False,True,True,True,True,postgis,False
+public,geometry,geography,False,True,True,True,True,postgis,False
+public,geometry,"geometry, integer, boolean",False,True,True,True,True,postgis,False
+public,geometry,path,False,True,True,True,True,postgis,False
+public,geometry,point,False,True,True,True,True,postgis,False
+public,geometry,polygon,False,True,True,True,True,postgis,False
+public,geometry,text,False,True,True,True,True,postgis,False
+public,geometry_above,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_analyze,internal,False,True,True,True,True,postgis,False
+public,geometry_below,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_cmp,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_contained_3d,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_contains,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_contains_3d,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_contains_nd,"geometry, geometry",False,True,True,True,True,postgis,False
+public,geometry_distance_box,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_distance_centroid,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_distance_centroid_nd,"geometry, geometry",False,True,True,True,True,postgis,False
+public,geometry_distance_cpa,"geometry, geometry",False,True,True,True,True,postgis,False
+public,geometry_eq,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_ge,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_gist_compress_2d,internal,False,True,True,True,True,postgis,False
+public,geometry_gist_compress_nd,internal,False,True,True,True,True,postgis,False
+public,geometry_gist_consistent_2d,"internal, geometry, integer",False,True,True,True,True,postgis,False
+public,geometry_gist_consistent_nd,"internal, geometry, integer",False,True,True,True,True,postgis,False
+public,geometry_gist_decompress_2d,internal,False,True,True,True,True,postgis,False
+public,geometry_gist_decompress_nd,internal,False,True,True,True,True,postgis,False
+public,geometry_gist_distance_2d,"internal, geometry, integer",False,True,True,True,True,postgis,False
+public,geometry_gist_distance_nd,"internal, geometry, integer",False,True,True,True,True,postgis,False
+public,geometry_gist_penalty_2d,"internal, internal, internal",False,True,True,True,True,postgis,False
+public,geometry_gist_penalty_nd,"internal, internal, internal",False,True,True,True,True,postgis,False
+public,geometry_gist_picksplit_2d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_gist_picksplit_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_gist_same_2d,"geom1 geometry, geom2 geometry, internal",False,True,True,True,True,postgis,False
+public,geometry_gist_same_nd,"geometry, geometry, internal",False,True,True,True,True,postgis,False
+public,geometry_gist_sortsupport_2d,internal,False,True,True,True,True,postgis,False
+public,geometry_gist_union_2d,"bytea, internal",False,True,True,True,True,postgis,False
+public,geometry_gist_union_nd,"bytea, internal",False,True,True,True,True,postgis,False
+public,geometry_gt,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_hash,geometry,False,True,True,True,True,postgis,False
+public,geometry_in,cstring,False,True,True,True,True,postgis,False
+public,geometry_le,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_left,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_lt,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_out,geometry,False,True,True,True,True,postgis,False
+public,geometry_overabove,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_overbelow,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_overlaps,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_overlaps_3d,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_overlaps_nd,"geometry, geometry",False,True,True,True,True,postgis,False
+public,geometry_overleft,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_overright,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_recv,internal,False,True,True,True,True,postgis,False
+public,geometry_right,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_same,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_same_3d,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_same_nd,"geometry, geometry",False,True,True,True,True,postgis,False
+public,geometry_send,geometry,False,True,True,True,True,postgis,False
+public,geometry_sortsupport,internal,False,True,True,True,True,postgis,False
+public,geometry_spgist_choose_2d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_choose_3d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_choose_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_compress_2d,internal,False,True,True,True,True,postgis,False
+public,geometry_spgist_compress_3d,internal,False,True,True,True,True,postgis,False
+public,geometry_spgist_compress_nd,internal,False,True,True,True,True,postgis,False
+public,geometry_spgist_config_2d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_config_3d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_config_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_inner_consistent_2d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_inner_consistent_3d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_inner_consistent_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_leaf_consistent_2d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_leaf_consistent_3d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_leaf_consistent_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_picksplit_2d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_picksplit_3d,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_spgist_picksplit_nd,"internal, internal",False,True,True,True,True,postgis,False
+public,geometry_typmod_in,cstring[],False,True,True,True,True,postgis,False
+public,geometry_typmod_out,integer,False,True,True,True,True,postgis,False
+public,geometry_within,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,geometry_within_nd,"geometry, geometry",False,True,True,True,True,postgis,False
+public,geometrytype,geography,False,True,True,True,True,postgis,False
+public,geometrytype,geometry,False,True,True,True,True,postgis,False
+public,geomfromewkb,bytea,False,True,True,True,True,postgis,False
+public,geomfromewkt,text,False,True,True,True,True,postgis,False
+public,get_approved_checklist,"p_topic text, p_lang text",True,False,True,False,False,,True
+public,get_blog_for_user,p_post_id uuid,True,False,True,False,False,,True
+public,get_help_request_for_user,p_request_id uuid,True,False,True,False,False,,True
+public,get_my_profile,,True,False,True,False,False,,True
+public,get_nearby_open_requests,,True,False,True,False,False,,True
+public,get_proj4_from_srid,integer,False,True,True,True,True,postgis,False
+public,gettransactionid,,False,True,True,True,True,postgis,False
+public,gidx_in,cstring,False,True,True,True,True,postgis,False
+public,gidx_out,gidx,False,True,True,True,True,postgis,False
+public,gserialized_gist_joinsel_2d,"internal, oid, internal, smallint",False,True,True,True,True,postgis,False
+public,gserialized_gist_joinsel_nd,"internal, oid, internal, smallint",False,True,True,True,True,postgis,False
+public,gserialized_gist_sel_2d,"internal, oid, internal, integer",False,True,True,True,True,postgis,False
+public,gserialized_gist_sel_nd,"internal, oid, internal, integer",False,True,True,True,True,postgis,False
+public,halfvec,"halfvec, integer, boolean",False,True,True,True,True,vector,False
+public,halfvec_accum,"double precision[], halfvec",False,True,True,True,True,vector,False
+public,halfvec_add,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_avg,double precision[],False,True,True,True,True,vector,False
+public,halfvec_cmp,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_combine,"double precision[], double precision[]",False,True,True,True,True,vector,False
+public,halfvec_concat,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_eq,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_ge,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_gt,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_in,"cstring, oid, integer",False,True,True,True,True,vector,False
+public,halfvec_l2_squared_distance,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_le,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_lt,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_mul,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_ne,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_negative_inner_product,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_out,halfvec,False,True,True,True,True,vector,False
+public,halfvec_recv,"internal, oid, integer",False,True,True,True,True,vector,False
+public,halfvec_send,halfvec,False,True,True,True,True,vector,False
+public,halfvec_spherical_distance,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_sub,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,halfvec_to_float4,"halfvec, integer, boolean",False,True,True,True,True,vector,False
+public,halfvec_to_sparsevec,"halfvec, integer, boolean",False,True,True,True,True,vector,False
+public,halfvec_to_vector,"halfvec, integer, boolean",False,True,True,True,True,vector,False
+public,halfvec_typmod_in,cstring[],False,True,True,True,True,vector,False
+public,hamming_distance,"bit, bit",False,True,True,True,True,vector,False
+public,hnsw_bit_support,internal,False,True,True,True,True,vector,False
+public,hnsw_halfvec_support,internal,False,True,True,True,True,vector,False
+public,hnsw_sparsevec_support,internal,False,True,True,True,True,vector,False
+public,hnswhandler,internal,False,True,True,True,True,vector,False
+public,ingest_sop_chunk,"p_doc_type text, p_topic text, p_language text, p_source_title text, p_publisher text, p_license_type text, p_version text, p_review_date date, p_content text, p_embedding vector, p_reviewed_by_name text, p_chunk_index integer",True,False,True,False,False,,True
+public,inner_product,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,inner_product,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,inner_product,"vector, vector",False,True,True,True,True,vector,False
+public,is_contained_2d,"box2df, box2df",False,True,True,True,True,postgis,False
+public,is_contained_2d,"box2df, geometry",False,True,True,True,True,postgis,False
+public,is_contained_2d,"geometry, box2df",False,True,True,True,True,postgis,False
+public,is_staff,,True,False,True,False,False,,True
+public,ivfflat_bit_support,internal,False,True,True,True,True,vector,False
+public,ivfflat_halfvec_support,internal,False,True,True,True,True,vector,False
+public,ivfflathandler,internal,False,True,True,True,True,vector,False
+public,jaccard_distance,"bit, bit",False,True,True,True,True,vector,False
+public,json,geometry,False,True,True,True,True,postgis,False
+public,jsonb,geometry,False,True,True,True,True,postgis,False
+public,l1_distance,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,l1_distance,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,l1_distance,"vector, vector",False,True,True,True,True,vector,False
+public,l2_distance,"halfvec, halfvec",False,True,True,True,True,vector,False
+public,l2_distance,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,l2_distance,"vector, vector",False,True,True,True,True,vector,False
+public,l2_norm,halfvec,False,True,True,True,True,vector,False
+public,l2_norm,sparsevec,False,True,True,True,True,vector,False
+public,l2_normalize,halfvec,False,True,True,True,True,vector,False
+public,l2_normalize,sparsevec,False,True,True,True,True,vector,False
+public,l2_normalize,vector,False,True,True,True,True,vector,False
+public,list_my_help_requests,,True,False,True,False,False,,True
+public,lockrow,"text, text, text",False,True,True,True,True,postgis,False
+public,lockrow,"text, text, text, text",False,True,True,True,True,postgis,False
+public,lockrow,"text, text, text, text, timestamp without time zone",False,True,True,True,True,postgis,False
+public,lockrow,"text, text, text, timestamp without time zone",False,True,True,True,True,postgis,False
+public,longtransactionsenabled,,False,True,True,True,True,postgis,False
+public,match_sop_chunks,"query_embedding vector, lang text, k integer, min_similarity double precision",True,False,True,False,False,,True
+public,moderate_blog,"p_post_id uuid, p_decision text, p_note text",True,False,True,False,False,,True
+public,overlaps_2d,"box2df, box2df",False,True,True,True,True,postgis,False
+public,overlaps_2d,"box2df, geometry",False,True,True,True,True,postgis,False
+public,overlaps_2d,"geometry, box2df",False,True,True,True,True,postgis,False
+public,overlaps_geog,"geography, gidx",False,True,True,True,True,postgis,False
+public,overlaps_geog,"gidx, geography",False,True,True,True,True,postgis,False
+public,overlaps_geog,"gidx, gidx",False,True,True,True,True,postgis,False
+public,overlaps_nd,"geometry, gidx",False,True,True,True,True,postgis,False
+public,overlaps_nd,"gidx, geometry",False,True,True,True,True,postgis,False
+public,overlaps_nd,"gidx, gidx",False,True,True,True,True,postgis,False
+public,path,geometry,False,True,True,True,True,postgis,False
+public,pgis_asflatgeobuf_finalfn,internal,False,True,True,True,True,postgis,False
+public,pgis_asflatgeobuf_transfn,"internal, anyelement",False,True,True,True,True,postgis,False
+public,pgis_asflatgeobuf_transfn,"internal, anyelement, boolean",False,True,True,True,True,postgis,False
+public,pgis_asflatgeobuf_transfn,"internal, anyelement, boolean, text",False,True,True,True,True,postgis,False
+public,pgis_asgeobuf_finalfn,internal,False,True,True,True,True,postgis,False
+public,pgis_asgeobuf_transfn,"internal, anyelement",False,True,True,True,True,postgis,False
+public,pgis_asgeobuf_transfn,"internal, anyelement, text",False,True,True,True,True,postgis,False
+public,pgis_asmvt_combinefn,"internal, internal",False,True,True,True,True,postgis,False
+public,pgis_asmvt_deserialfn,"bytea, internal",False,True,True,True,True,postgis,False
+public,pgis_asmvt_finalfn,internal,False,True,True,True,True,postgis,False
+public,pgis_asmvt_serialfn,internal,False,True,True,True,True,postgis,False
+public,pgis_asmvt_transfn,"internal, anyelement",False,True,True,True,True,postgis,False
+public,pgis_asmvt_transfn,"internal, anyelement, text",False,True,True,True,True,postgis,False
+public,pgis_asmvt_transfn,"internal, anyelement, text, integer",False,True,True,True,True,postgis,False
+public,pgis_asmvt_transfn,"internal, anyelement, text, integer, text",False,True,True,True,True,postgis,False
+public,pgis_asmvt_transfn,"internal, anyelement, text, integer, text, text",False,True,True,True,True,postgis,False
+public,pgis_geometry_accum_transfn,"internal, geometry",False,True,True,True,True,postgis,False
+public,pgis_geometry_accum_transfn,"internal, geometry, double precision",False,True,True,True,True,postgis,False
+public,pgis_geometry_accum_transfn,"internal, geometry, double precision, integer",False,True,True,True,True,postgis,False
+public,pgis_geometry_clusterintersecting_finalfn,internal,False,True,True,True,True,postgis,False
+public,pgis_geometry_clusterwithin_finalfn,internal,False,True,True,True,True,postgis,False
+public,pgis_geometry_collect_finalfn,internal,False,True,True,True,True,postgis,False
+public,pgis_geometry_makeline_finalfn,internal,False,True,True,True,True,postgis,False
+public,pgis_geometry_polygonize_finalfn,internal,False,True,True,True,True,postgis,False
+public,pgis_geometry_union_parallel_combinefn,"internal, internal",False,True,True,True,True,postgis,False
+public,pgis_geometry_union_parallel_deserialfn,"bytea, internal",False,True,True,True,True,postgis,False
+public,pgis_geometry_union_parallel_finalfn,internal,False,True,True,True,True,postgis,False
+public,pgis_geometry_union_parallel_serialfn,internal,False,True,True,True,True,postgis,False
+public,pgis_geometry_union_parallel_transfn,"internal, geometry",False,True,True,True,True,postgis,False
+public,pgis_geometry_union_parallel_transfn,"internal, geometry, double precision",False,True,True,True,True,postgis,False
+public,point,geometry,False,True,True,True,True,postgis,False
+public,polygon,geometry,False,True,True,True,True,postgis,False
+public,populate_geometry_columns,"tbl_oid oid, use_typmod boolean",False,True,True,True,True,postgis,False
+public,populate_geometry_columns,use_typmod boolean,False,True,True,True,True,postgis,False
+public,postgis_addbbox,geometry,False,True,True,True,True,postgis,False
+public,postgis_cache_bbox,,False,True,True,True,True,postgis,False
+public,postgis_constraint_dims,"geomschema text, geomtable text, geomcolumn text",False,True,True,True,True,postgis,False
+public,postgis_constraint_srid,"geomschema text, geomtable text, geomcolumn text",False,True,True,True,True,postgis,False
+public,postgis_constraint_type,"geomschema text, geomtable text, geomcolumn text",False,True,True,True,True,postgis,False
+public,postgis_dropbbox,geometry,False,True,True,True,True,postgis,False
+public,postgis_extensions_upgrade,,False,True,True,True,True,postgis,False
+public,postgis_full_version,,False,True,True,True,True,postgis,False
+public,postgis_geos_noop,geometry,False,True,True,True,True,postgis,False
+public,postgis_geos_version,,False,True,True,True,True,postgis,False
+public,postgis_getbbox,geometry,False,True,True,True,True,postgis,False
+public,postgis_hasbbox,geometry,False,True,True,True,True,postgis,False
+public,postgis_index_supportfn,internal,False,True,True,True,True,postgis,False
+public,postgis_lib_build_date,,False,True,True,True,True,postgis,False
+public,postgis_lib_revision,,False,True,True,True,True,postgis,False
+public,postgis_lib_version,,False,True,True,True,True,postgis,False
+public,postgis_libjson_version,,False,True,True,True,True,postgis,False
+public,postgis_liblwgeom_version,,False,True,True,True,True,postgis,False
+public,postgis_libprotobuf_version,,False,True,True,True,True,postgis,False
+public,postgis_libxml_version,,False,True,True,True,True,postgis,False
+public,postgis_noop,geometry,False,True,True,True,True,postgis,False
+public,postgis_proj_version,,False,True,True,True,True,postgis,False
+public,postgis_scripts_build_date,,False,True,True,True,True,postgis,False
+public,postgis_scripts_installed,,False,True,True,True,True,postgis,False
+public,postgis_scripts_released,,False,True,True,True,True,postgis,False
+public,postgis_svn_version,,False,True,True,True,True,postgis,False
+public,postgis_transform_geometry,"geom geometry, text, text, integer",False,True,True,True,True,postgis,False
+public,postgis_type_name,"geomname character varying, coord_dimension integer, use_new_name boolean",False,True,True,True,True,postgis,False
+public,postgis_typmod_dims,integer,False,True,True,True,True,postgis,False
+public,postgis_typmod_srid,integer,False,True,True,True,True,postgis,False
+public,postgis_typmod_type,integer,False,True,True,True,True,postgis,False
+public,postgis_version,,False,True,True,True,True,postgis,False
+public,postgis_wagyu_version,,False,True,True,True,True,postgis,False
+public,protect_profile_escalation,,True,False,False,False,False,,True
+public,purge_terminal_locations,,True,False,False,True,False,,True
+public,read_hospital_cache,p_key text,True,False,True,True,False,,True
+public,review_safety_report,"p_report_id uuid, p_status text",True,False,True,False,False,,True
+public,snap_to_500m,p_location geography,False,False,False,False,False,,True
+public,sparsevec,"sparsevec, integer, boolean",False,True,True,True,True,vector,False
+public,sparsevec_cmp,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,sparsevec_eq,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,sparsevec_ge,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,sparsevec_gt,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,sparsevec_in,"cstring, oid, integer",False,True,True,True,True,vector,False
+public,sparsevec_l2_squared_distance,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,sparsevec_le,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,sparsevec_lt,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,sparsevec_ne,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,sparsevec_negative_inner_product,"sparsevec, sparsevec",False,True,True,True,True,vector,False
+public,sparsevec_out,sparsevec,False,True,True,True,True,vector,False
+public,sparsevec_recv,"internal, oid, integer",False,True,True,True,True,vector,False
+public,sparsevec_send,sparsevec,False,True,True,True,True,vector,False
+public,sparsevec_to_halfvec,"sparsevec, integer, boolean",False,True,True,True,True,vector,False
+public,sparsevec_to_vector,"sparsevec, integer, boolean",False,True,True,True,True,vector,False
+public,sparsevec_typmod_in,cstring[],False,True,True,True,True,vector,False
+public,spheroid_in,cstring,False,True,True,True,True,postgis,False
+public,spheroid_out,spheroid,False,True,True,True,True,postgis,False
+public,st_3dclosestpoint,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_3ddfullywithin,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,st_3ddistance,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_3ddwithin,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,st_3dextent,geometry,False,True,True,True,True,postgis,False
+public,st_3dintersects,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_3dlength,geometry,False,True,True,True,True,postgis,False
+public,st_3dlineinterpolatepoint,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_3dlongestline,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_3dmakebox,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_3dmaxdistance,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_3dperimeter,geometry,False,True,True,True,True,postgis,False
+public,st_3dshortestline,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_addmeasure,"geometry, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_addpoint,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_addpoint,"geom1 geometry, geom2 geometry, integer",False,True,True,True,True,postgis,False
+public,st_affine,"geometry, double precision, double precision, double precision, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_affine,"geometry, double precision, double precision, double precision, double precision, double precision, double precision, double precision, double precision, double precision, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_angle,"line1 geometry, line2 geometry",False,True,True,True,True,postgis,False
+public,st_angle,"pt1 geometry, pt2 geometry, pt3 geometry, pt4 geometry",False,True,True,True,True,postgis,False
+public,st_area,"geog geography, use_spheroid boolean",False,True,True,True,True,postgis,False
+public,st_area,geometry,False,True,True,True,True,postgis,False
+public,st_area,text,False,True,True,True,True,postgis,False
+public,st_area2d,geometry,False,True,True,True,True,postgis,False
+public,st_asbinary,geography,False,True,True,True,True,postgis,False
+public,st_asbinary,"geography, text",False,True,True,True,True,postgis,False
+public,st_asbinary,geometry,False,True,True,True,True,postgis,False
+public,st_asbinary,"geometry, text",False,True,True,True,True,postgis,False
+public,st_asencodedpolyline,"geom geometry, nprecision integer",False,True,True,True,True,postgis,False
+public,st_asewkb,geometry,False,True,True,True,True,postgis,False
+public,st_asewkb,"geometry, text",False,True,True,True,True,postgis,False
+public,st_asewkt,geography,False,True,True,True,True,postgis,False
+public,st_asewkt,"geography, integer",False,True,True,True,True,postgis,False
+public,st_asewkt,geometry,False,True,True,True,True,postgis,False
+public,st_asewkt,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_asewkt,text,False,True,True,True,True,postgis,False
+public,st_asflatgeobuf,anyelement,False,True,True,True,True,postgis,False
+public,st_asflatgeobuf,"anyelement, boolean",False,True,True,True,True,postgis,False
+public,st_asflatgeobuf,"anyelement, boolean, text",False,True,True,True,True,postgis,False
+public,st_asgeobuf,anyelement,False,True,True,True,True,postgis,False
+public,st_asgeobuf,"anyelement, text",False,True,True,True,True,postgis,False
+public,st_asgeojson,"geog geography, maxdecimaldigits integer, options integer",False,True,True,True,True,postgis,False
+public,st_asgeojson,"geom geometry, maxdecimaldigits integer, options integer",False,True,True,True,True,postgis,False
+public,st_asgeojson,"r record, geom_column text, maxdecimaldigits integer, pretty_bool boolean",False,True,True,True,True,postgis,False
+public,st_asgeojson,text,False,True,True,True,True,postgis,False
+public,st_asgml,"geog geography, maxdecimaldigits integer, options integer, nprefix text, id text",False,True,True,True,True,postgis,False
+public,st_asgml,"geom geometry, maxdecimaldigits integer, options integer",False,True,True,True,True,postgis,False
+public,st_asgml,text,False,True,True,True,True,postgis,False
+public,st_asgml,"version integer, geog geography, maxdecimaldigits integer, options integer, nprefix text, id text",False,True,True,True,True,postgis,False
+public,st_asgml,"version integer, geom geometry, maxdecimaldigits integer, options integer, nprefix text, id text",False,True,True,True,True,postgis,False
+public,st_ashexewkb,geometry,False,True,True,True,True,postgis,False
+public,st_ashexewkb,"geometry, text",False,True,True,True,True,postgis,False
+public,st_askml,"geog geography, maxdecimaldigits integer, nprefix text",False,True,True,True,True,postgis,False
+public,st_askml,"geom geometry, maxdecimaldigits integer, nprefix text",False,True,True,True,True,postgis,False
+public,st_askml,text,False,True,True,True,True,postgis,False
+public,st_aslatlontext,"geom geometry, tmpl text",False,True,True,True,True,postgis,False
+public,st_asmarc21,"geom geometry, format text",False,True,True,True,True,postgis,False
+public,st_asmvt,anyelement,False,True,True,True,True,postgis,False
+public,st_asmvt,"anyelement, text",False,True,True,True,True,postgis,False
+public,st_asmvt,"anyelement, text, integer",False,True,True,True,True,postgis,False
+public,st_asmvt,"anyelement, text, integer, text",False,True,True,True,True,postgis,False
+public,st_asmvt,"anyelement, text, integer, text, text",False,True,True,True,True,postgis,False
+public,st_asmvtgeom,"geom geometry, bounds box2d, extent integer, buffer integer, clip_geom boolean",False,True,True,True,True,postgis,False
+public,st_assvg,"geog geography, rel integer, maxdecimaldigits integer",False,True,True,True,True,postgis,False
+public,st_assvg,"geom geometry, rel integer, maxdecimaldigits integer",False,True,True,True,True,postgis,False
+public,st_assvg,text,False,True,True,True,True,postgis,False
+public,st_astext,geography,False,True,True,True,True,postgis,False
+public,st_astext,"geography, integer",False,True,True,True,True,postgis,False
+public,st_astext,geometry,False,True,True,True,True,postgis,False
+public,st_astext,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_astext,text,False,True,True,True,True,postgis,False
+public,st_astwkb,"geom geometry, prec integer, prec_z integer, prec_m integer, with_sizes boolean, with_boxes boolean",False,True,True,True,True,postgis,False
+public,st_astwkb,"geom geometry[], ids bigint[], prec integer, prec_z integer, prec_m integer, with_sizes boolean, with_boxes boolean",False,True,True,True,True,postgis,False
+public,st_asx3d,"geom geometry, maxdecimaldigits integer, options integer",False,True,True,True,True,postgis,False
+public,st_azimuth,"geog1 geography, geog2 geography",False,True,True,True,True,postgis,False
+public,st_azimuth,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_bdmpolyfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_bdpolyfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_boundary,geometry,False,True,True,True,True,postgis,False
+public,st_boundingdiagonal,"geom geometry, fits boolean",False,True,True,True,True,postgis,False
+public,st_box2dfromgeohash,"text, integer",False,True,True,True,True,postgis,False
+public,st_buffer,"geography, double precision",False,True,True,True,True,postgis,False
+public,st_buffer,"geography, double precision, integer",False,True,True,True,True,postgis,False
+public,st_buffer,"geography, double precision, text",False,True,True,True,True,postgis,False
+public,st_buffer,"geom geometry, radius double precision, options text",False,True,True,True,True,postgis,False
+public,st_buffer,"geom geometry, radius double precision, quadsegs integer",False,True,True,True,True,postgis,False
+public,st_buffer,"text, double precision",False,True,True,True,True,postgis,False
+public,st_buffer,"text, double precision, integer",False,True,True,True,True,postgis,False
+public,st_buffer,"text, double precision, text",False,True,True,True,True,postgis,False
+public,st_buildarea,geometry,False,True,True,True,True,postgis,False
+public,st_centroid,"geography, use_spheroid boolean",False,True,True,True,True,postgis,False
+public,st_centroid,geometry,False,True,True,True,True,postgis,False
+public,st_centroid,text,False,True,True,True,True,postgis,False
+public,st_chaikinsmoothing,"geometry, integer, boolean",False,True,True,True,True,postgis,False
+public,st_cleangeometry,geometry,False,True,True,True,True,postgis,False
+public,st_clipbybox2d,"geom geometry, box box2d",False,True,True,True,True,postgis,False
+public,st_closestpoint,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_closestpointofapproach,"geometry, geometry",False,True,True,True,True,postgis,False
+public,st_clusterdbscan,"geometry, eps double precision, minpoints integer",False,True,True,True,True,postgis,False
+public,st_clusterintersecting,geometry,False,True,True,True,True,postgis,False
+public,st_clusterintersecting,geometry[],False,True,True,True,True,postgis,False
+public,st_clusterkmeans,"geom geometry, k integer, max_radius double precision",False,True,True,True,True,postgis,False
+public,st_clusterwithin,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_clusterwithin,"geometry[], double precision",False,True,True,True,True,postgis,False
+public,st_collect,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_collect,geometry,False,True,True,True,True,postgis,False
+public,st_collect,geometry[],False,True,True,True,True,postgis,False
+public,st_collectionextract,geometry,False,True,True,True,True,postgis,False
+public,st_collectionextract,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_collectionhomogenize,geometry,False,True,True,True,True,postgis,False
+public,st_combinebbox,"box2d, geometry",False,True,True,True,True,postgis,False
+public,st_combinebbox,"box3d, box3d",False,True,True,True,True,postgis,False
+public,st_combinebbox,"box3d, geometry",False,True,True,True,True,postgis,False
+public,st_concavehull,"param_geom geometry, param_pctconvex double precision, param_allow_holes boolean",False,True,True,True,True,postgis,False
+public,st_contains,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_containsproperly,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_convexhull,geometry,False,True,True,True,True,postgis,False
+public,st_coorddim,geometry geometry,False,True,True,True,True,postgis,False
+public,st_coveredby,"geog1 geography, geog2 geography",False,True,True,True,True,postgis,False
+public,st_coveredby,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_coveredby,"text, text",False,True,True,True,True,postgis,False
+public,st_covers,"geog1 geography, geog2 geography",False,True,True,True,True,postgis,False
+public,st_covers,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_covers,"text, text",False,True,True,True,True,postgis,False
+public,st_cpawithin,"geometry, geometry, double precision",False,True,True,True,True,postgis,False
+public,st_crosses,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_curvetoline,"geom geometry, tol double precision, toltype integer, flags integer",False,True,True,True,True,postgis,False
+public,st_delaunaytriangles,"g1 geometry, tolerance double precision, flags integer",False,True,True,True,True,postgis,False
+public,st_dfullywithin,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,st_difference,"geom1 geometry, geom2 geometry, gridsize double precision",False,True,True,True,True,postgis,False
+public,st_dimension,geometry,False,True,True,True,True,postgis,False
+public,st_disjoint,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_distance,"geog1 geography, geog2 geography, use_spheroid boolean",False,True,True,True,True,postgis,False
+public,st_distance,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_distance,"text, text",False,True,True,True,True,postgis,False
+public,st_distancecpa,"geometry, geometry",False,True,True,True,True,postgis,False
+public,st_distancesphere,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_distancesphere,"geom1 geometry, geom2 geometry, radius double precision",False,True,True,True,True,postgis,False
+public,st_distancespheroid,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_distancespheroid,"geom1 geometry, geom2 geometry, spheroid",False,True,True,True,True,postgis,False
+public,st_dump,geometry,False,True,True,True,True,postgis,False
+public,st_dumppoints,geometry,False,True,True,True,True,postgis,False
+public,st_dumprings,geometry,False,True,True,True,True,postgis,False
+public,st_dumpsegments,geometry,False,True,True,True,True,postgis,False
+public,st_dwithin,"geog1 geography, geog2 geography, tolerance double precision, use_spheroid boolean",False,True,True,True,True,postgis,False
+public,st_dwithin,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,st_dwithin,"text, text, double precision",False,True,True,True,True,postgis,False
+public,st_endpoint,geometry,False,True,True,True,True,postgis,False
+public,st_envelope,geometry,False,True,True,True,True,postgis,False
+public,st_equals,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_estimatedextent,"text, text",True,True,True,True,True,postgis,False
+public,st_estimatedextent,"text, text, text",True,True,True,True,True,postgis,False
+public,st_estimatedextent,"text, text, text, boolean",True,True,True,True,True,postgis,False
+public,st_expand,"box box2d, dx double precision, dy double precision",False,True,True,True,True,postgis,False
+public,st_expand,"box box3d, dx double precision, dy double precision, dz double precision",False,True,True,True,True,postgis,False
+public,st_expand,"box2d, double precision",False,True,True,True,True,postgis,False
+public,st_expand,"box3d, double precision",False,True,True,True,True,postgis,False
+public,st_expand,"geom geometry, dx double precision, dy double precision, dz double precision, dm double precision",False,True,True,True,True,postgis,False
+public,st_expand,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_extent,geometry,False,True,True,True,True,postgis,False
+public,st_exteriorring,geometry,False,True,True,True,True,postgis,False
+public,st_filterbym,"geometry, double precision, double precision, boolean",False,True,True,True,True,postgis,False
+public,st_findextent,"text, text",False,True,True,True,True,postgis,False
+public,st_findextent,"text, text, text",False,True,True,True,True,postgis,False
+public,st_flipcoordinates,geometry,False,True,True,True,True,postgis,False
+public,st_force2d,geometry,False,True,True,True,True,postgis,False
+public,st_force3d,"geom geometry, zvalue double precision",False,True,True,True,True,postgis,False
+public,st_force3dm,"geom geometry, mvalue double precision",False,True,True,True,True,postgis,False
+public,st_force3dz,"geom geometry, zvalue double precision",False,True,True,True,True,postgis,False
+public,st_force4d,"geom geometry, zvalue double precision, mvalue double precision",False,True,True,True,True,postgis,False
+public,st_forcecollection,geometry,False,True,True,True,True,postgis,False
+public,st_forcecurve,geometry,False,True,True,True,True,postgis,False
+public,st_forcepolygonccw,geometry,False,True,True,True,True,postgis,False
+public,st_forcepolygoncw,geometry,False,True,True,True,True,postgis,False
+public,st_forcerhr,geometry,False,True,True,True,True,postgis,False
+public,st_forcesfs,geometry,False,True,True,True,True,postgis,False
+public,st_forcesfs,"geometry, version text",False,True,True,True,True,postgis,False
+public,st_frechetdistance,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,st_fromflatgeobuf,"anyelement, bytea",False,True,True,True,True,postgis,False
+public,st_fromflatgeobuftotable,"text, text, bytea",False,True,True,True,True,postgis,False
+public,st_generatepoints,"area geometry, npoints integer",False,True,True,True,True,postgis,False
+public,st_generatepoints,"area geometry, npoints integer, seed integer",False,True,True,True,True,postgis,False
+public,st_geogfromtext,text,False,True,True,True,True,postgis,False
+public,st_geogfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_geographyfromtext,text,False,True,True,True,True,postgis,False
+public,st_geohash,"geog geography, maxchars integer",False,True,True,True,True,postgis,False
+public,st_geohash,"geom geometry, maxchars integer",False,True,True,True,True,postgis,False
+public,st_geomcollfromtext,text,False,True,True,True,True,postgis,False
+public,st_geomcollfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_geomcollfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_geomcollfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_geometricmedian,"g geometry, tolerance double precision, max_iter integer, fail_if_not_converged boolean",False,True,True,True,True,postgis,False
+public,st_geometryfromtext,text,False,True,True,True,True,postgis,False
+public,st_geometryfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_geometryn,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_geometrytype,geometry,False,True,True,True,True,postgis,False
+public,st_geomfromewkb,bytea,False,True,True,True,True,postgis,False
+public,st_geomfromewkt,text,False,True,True,True,True,postgis,False
+public,st_geomfromgeohash,"text, integer",False,True,True,True,True,postgis,False
+public,st_geomfromgeojson,json,False,True,True,True,True,postgis,False
+public,st_geomfromgeojson,jsonb,False,True,True,True,True,postgis,False
+public,st_geomfromgeojson,text,False,True,True,True,True,postgis,False
+public,st_geomfromgml,text,False,True,True,True,True,postgis,False
+public,st_geomfromgml,"text, integer",False,True,True,True,True,postgis,False
+public,st_geomfromkml,text,False,True,True,True,True,postgis,False
+public,st_geomfrommarc21,marc21xml text,False,True,True,True,True,postgis,False
+public,st_geomfromtext,text,False,True,True,True,True,postgis,False
+public,st_geomfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_geomfromtwkb,bytea,False,True,True,True,True,postgis,False
+public,st_geomfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_geomfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_gmltosql,text,False,True,True,True,True,postgis,False
+public,st_gmltosql,"text, integer",False,True,True,True,True,postgis,False
+public,st_hasarc,geometry geometry,False,True,True,True,True,postgis,False
+public,st_hausdorffdistance,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_hausdorffdistance,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,st_hexagon,"size double precision, cell_i integer, cell_j integer, origin geometry",False,True,True,True,True,postgis,False
+public,st_hexagongrid,"size double precision, bounds geometry, OUT geom geometry, OUT i integer, OUT j integer",False,True,True,True,True,postgis,False
+public,st_interiorringn,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_interpolatepoint,"line geometry, point geometry",False,True,True,True,True,postgis,False
+public,st_intersection,"geography, geography",False,True,True,True,True,postgis,False
+public,st_intersection,"geom1 geometry, geom2 geometry, gridsize double precision",False,True,True,True,True,postgis,False
+public,st_intersection,"text, text",False,True,True,True,True,postgis,False
+public,st_intersects,"geog1 geography, geog2 geography",False,True,True,True,True,postgis,False
+public,st_intersects,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_intersects,"text, text",False,True,True,True,True,postgis,False
+public,st_isclosed,geometry,False,True,True,True,True,postgis,False
+public,st_iscollection,geometry,False,True,True,True,True,postgis,False
+public,st_isempty,geometry,False,True,True,True,True,postgis,False
+public,st_ispolygonccw,geometry,False,True,True,True,True,postgis,False
+public,st_ispolygoncw,geometry,False,True,True,True,True,postgis,False
+public,st_isring,geometry,False,True,True,True,True,postgis,False
+public,st_issimple,geometry,False,True,True,True,True,postgis,False
+public,st_isvalid,geometry,False,True,True,True,True,postgis,False
+public,st_isvalid,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_isvaliddetail,"geom geometry, flags integer",False,True,True,True,True,postgis,False
+public,st_isvalidreason,geometry,False,True,True,True,True,postgis,False
+public,st_isvalidreason,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_isvalidtrajectory,geometry,False,True,True,True,True,postgis,False
+public,st_length,"geog geography, use_spheroid boolean",False,True,True,True,True,postgis,False
+public,st_length,geometry,False,True,True,True,True,postgis,False
+public,st_length,text,False,True,True,True,True,postgis,False
+public,st_length2d,geometry,False,True,True,True,True,postgis,False
+public,st_length2dspheroid,"geometry, spheroid",False,True,True,True,True,postgis,False
+public,st_lengthspheroid,"geometry, spheroid",False,True,True,True,True,postgis,False
+public,st_letters,"letters text, font json",False,True,True,True,True,postgis,False
+public,st_linecrossingdirection,"line1 geometry, line2 geometry",False,True,True,True,True,postgis,False
+public,st_linefromencodedpolyline,"txtin text, nprecision integer",False,True,True,True,True,postgis,False
+public,st_linefrommultipoint,geometry,False,True,True,True,True,postgis,False
+public,st_linefromtext,text,False,True,True,True,True,postgis,False
+public,st_linefromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_linefromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_linefromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_lineinterpolatepoint,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_lineinterpolatepoints,"geometry, double precision, repeat boolean",False,True,True,True,True,postgis,False
+public,st_linelocatepoint,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_linemerge,geometry,False,True,True,True,True,postgis,False
+public,st_linemerge,"geometry, boolean",False,True,True,True,True,postgis,False
+public,st_linestringfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_linestringfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_linesubstring,"geometry, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_linetocurve,geometry geometry,False,True,True,True,True,postgis,False
+public,st_locatealong,"geometry geometry, measure double precision, leftrightoffset double precision",False,True,True,True,True,postgis,False
+public,st_locatebetween,"geometry geometry, frommeasure double precision, tomeasure double precision, leftrightoffset double precision",False,True,True,True,True,postgis,False
+public,st_locatebetweenelevations,"geometry geometry, fromelevation double precision, toelevation double precision",False,True,True,True,True,postgis,False
+public,st_longestline,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_m,geometry,False,True,True,True,True,postgis,False
+public,st_makebox2d,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_makeenvelope,"double precision, double precision, double precision, double precision, integer",False,True,True,True,True,postgis,False
+public,st_makeline,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_makeline,geometry,False,True,True,True,True,postgis,False
+public,st_makeline,geometry[],False,True,True,True,True,postgis,False
+public,st_makepoint,"double precision, double precision",False,True,True,True,True,postgis,False
+public,st_makepoint,"double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_makepoint,"double precision, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_makepointm,"double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_makepolygon,geometry,False,True,True,True,True,postgis,False
+public,st_makepolygon,"geometry, geometry[]",False,True,True,True,True,postgis,False
+public,st_makevalid,"geom geometry, params text",False,True,True,True,True,postgis,False
+public,st_makevalid,geometry,False,True,True,True,True,postgis,False
+public,st_maxdistance,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_maximuminscribedcircle,"geometry, OUT center geometry, OUT nearest geometry, OUT radius double precision",False,True,True,True,True,postgis,False
+public,st_memcollect,geometry,False,True,True,True,True,postgis,False
+public,st_memsize,geometry,False,True,True,True,True,postgis,False
+public,st_memunion,geometry,False,True,True,True,True,postgis,False
+public,st_minimumboundingcircle,"inputgeom geometry, segs_per_quarter integer",False,True,True,True,True,postgis,False
+public,st_minimumboundingradius,"geometry, OUT center geometry, OUT radius double precision",False,True,True,True,True,postgis,False
+public,st_minimumclearance,geometry,False,True,True,True,True,postgis,False
+public,st_minimumclearanceline,geometry,False,True,True,True,True,postgis,False
+public,st_mlinefromtext,text,False,True,True,True,True,postgis,False
+public,st_mlinefromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_mlinefromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_mlinefromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_mpointfromtext,text,False,True,True,True,True,postgis,False
+public,st_mpointfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_mpointfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_mpointfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_mpolyfromtext,text,False,True,True,True,True,postgis,False
+public,st_mpolyfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_mpolyfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_mpolyfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_multi,geometry,False,True,True,True,True,postgis,False
+public,st_multilinefromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_multilinestringfromtext,text,False,True,True,True,True,postgis,False
+public,st_multilinestringfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_multipointfromtext,text,False,True,True,True,True,postgis,False
+public,st_multipointfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_multipointfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_multipolyfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_multipolyfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_multipolygonfromtext,text,False,True,True,True,True,postgis,False
+public,st_multipolygonfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_ndims,geometry,False,True,True,True,True,postgis,False
+public,st_node,g geometry,False,True,True,True,True,postgis,False
+public,st_normalize,geom geometry,False,True,True,True,True,postgis,False
+public,st_npoints,geometry,False,True,True,True,True,postgis,False
+public,st_nrings,geometry,False,True,True,True,True,postgis,False
+public,st_numgeometries,geometry,False,True,True,True,True,postgis,False
+public,st_numinteriorring,geometry,False,True,True,True,True,postgis,False
+public,st_numinteriorrings,geometry,False,True,True,True,True,postgis,False
+public,st_numpatches,geometry,False,True,True,True,True,postgis,False
+public,st_numpoints,geometry,False,True,True,True,True,postgis,False
+public,st_offsetcurve,"line geometry, distance double precision, params text",False,True,True,True,True,postgis,False
+public,st_orderingequals,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_orientedenvelope,geometry,False,True,True,True,True,postgis,False
+public,st_overlaps,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_patchn,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_perimeter,"geog geography, use_spheroid boolean",False,True,True,True,True,postgis,False
+public,st_perimeter,geometry,False,True,True,True,True,postgis,False
+public,st_perimeter2d,geometry,False,True,True,True,True,postgis,False
+public,st_point,"double precision, double precision",False,True,True,True,True,postgis,False
+public,st_point,"double precision, double precision, srid integer",False,True,True,True,True,postgis,False
+public,st_pointfromgeohash,"text, integer",False,True,True,True,True,postgis,False
+public,st_pointfromtext,text,False,True,True,True,True,postgis,False
+public,st_pointfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_pointfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_pointfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_pointinsidecircle,"geometry, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_pointm,"xcoordinate double precision, ycoordinate double precision, mcoordinate double precision, srid integer",False,True,True,True,True,postgis,False
+public,st_pointn,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_pointonsurface,geometry,False,True,True,True,True,postgis,False
+public,st_points,geometry,False,True,True,True,True,postgis,False
+public,st_pointz,"xcoordinate double precision, ycoordinate double precision, zcoordinate double precision, srid integer",False,True,True,True,True,postgis,False
+public,st_pointzm,"xcoordinate double precision, ycoordinate double precision, zcoordinate double precision, mcoordinate double precision, srid integer",False,True,True,True,True,postgis,False
+public,st_polyfromtext,text,False,True,True,True,True,postgis,False
+public,st_polyfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_polyfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_polyfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_polygon,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_polygonfromtext,text,False,True,True,True,True,postgis,False
+public,st_polygonfromtext,"text, integer",False,True,True,True,True,postgis,False
+public,st_polygonfromwkb,bytea,False,True,True,True,True,postgis,False
+public,st_polygonfromwkb,"bytea, integer",False,True,True,True,True,postgis,False
+public,st_polygonize,geometry,False,True,True,True,True,postgis,False
+public,st_polygonize,geometry[],False,True,True,True,True,postgis,False
+public,st_project,"geog geography, distance double precision, azimuth double precision",False,True,True,True,True,postgis,False
+public,st_quantizecoordinates,"g geometry, prec_x integer, prec_y integer, prec_z integer, prec_m integer",False,True,True,True,True,postgis,False
+public,st_reduceprecision,"geom geometry, gridsize double precision",False,True,True,True,True,postgis,False
+public,st_relate,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_relate,"geom1 geometry, geom2 geometry, integer",False,True,True,True,True,postgis,False
+public,st_relate,"geom1 geometry, geom2 geometry, text",False,True,True,True,True,postgis,False
+public,st_relatematch,"text, text",False,True,True,True,True,postgis,False
+public,st_removepoint,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_removerepeatedpoints,"geom geometry, tolerance double precision",False,True,True,True,True,postgis,False
+public,st_reverse,geometry,False,True,True,True,True,postgis,False
+public,st_rotate,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_rotate,"geometry, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_rotate,"geometry, double precision, geometry",False,True,True,True,True,postgis,False
+public,st_rotatex,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_rotatey,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_rotatez,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_scale,"geometry, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_scale,"geometry, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_scale,"geometry, geometry",False,True,True,True,True,postgis,False
+public,st_scale,"geometry, geometry, origin geometry",False,True,True,True,True,postgis,False
+public,st_scroll,"geometry, geometry",False,True,True,True,True,postgis,False
+public,st_segmentize,"geog geography, max_segment_length double precision",False,True,True,True,True,postgis,False
+public,st_segmentize,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_seteffectivearea,"geometry, double precision, integer",False,True,True,True,True,postgis,False
+public,st_setpoint,"geometry, integer, geometry",False,True,True,True,True,postgis,False
+public,st_setsrid,"geog geography, srid integer",False,True,True,True,True,postgis,False
+public,st_setsrid,"geom geometry, srid integer",False,True,True,True,True,postgis,False
+public,st_sharedpaths,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_shiftlongitude,geometry,False,True,True,True,True,postgis,False
+public,st_shortestline,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_simplify,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_simplify,"geometry, double precision, boolean",False,True,True,True,True,postgis,False
+public,st_simplifypolygonhull,"geom geometry, vertex_fraction double precision, is_outer boolean",False,True,True,True,True,postgis,False
+public,st_simplifypreservetopology,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_simplifyvw,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_snap,"geom1 geometry, geom2 geometry, double precision",False,True,True,True,True,postgis,False
+public,st_snaptogrid,"geom1 geometry, geom2 geometry, double precision, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_snaptogrid,"geometry, double precision",False,True,True,True,True,postgis,False
+public,st_snaptogrid,"geometry, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_snaptogrid,"geometry, double precision, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_split,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_square,"size double precision, cell_i integer, cell_j integer, origin geometry",False,True,True,True,True,postgis,False
+public,st_squaregrid,"size double precision, bounds geometry, OUT geom geometry, OUT i integer, OUT j integer",False,True,True,True,True,postgis,False
+public,st_srid,geog geography,False,True,True,True,True,postgis,False
+public,st_srid,geom geometry,False,True,True,True,True,postgis,False
+public,st_startpoint,geometry,False,True,True,True,True,postgis,False
+public,st_subdivide,"geom geometry, maxvertices integer, gridsize double precision",False,True,True,True,True,postgis,False
+public,st_summary,geography,False,True,True,True,True,postgis,False
+public,st_summary,geometry,False,True,True,True,True,postgis,False
+public,st_swapordinates,"geom geometry, ords cstring",False,True,True,True,True,postgis,False
+public,st_symdifference,"geom1 geometry, geom2 geometry, gridsize double precision",False,True,True,True,True,postgis,False
+public,st_symmetricdifference,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_tileenvelope,"zoom integer, x integer, y integer, bounds geometry, margin double precision",False,True,True,True,True,postgis,False
+public,st_touches,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_transform,"geom geometry, from_proj text, to_proj text",False,True,True,True,True,postgis,False
+public,st_transform,"geom geometry, from_proj text, to_srid integer",False,True,True,True,True,postgis,False
+public,st_transform,"geom geometry, to_proj text",False,True,True,True,True,postgis,False
+public,st_transform,"geometry, integer",False,True,True,True,True,postgis,False
+public,st_translate,"geometry, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_translate,"geometry, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_transscale,"geometry, double precision, double precision, double precision, double precision",False,True,True,True,True,postgis,False
+public,st_triangulatepolygon,g1 geometry,False,True,True,True,True,postgis,False
+public,st_unaryunion,"geometry, gridsize double precision",False,True,True,True,True,postgis,False
+public,st_union,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_union,"geom1 geometry, geom2 geometry, gridsize double precision",False,True,True,True,True,postgis,False
+public,st_union,geometry,False,True,True,True,True,postgis,False
+public,st_union,"geometry, gridsize double precision",False,True,True,True,True,postgis,False
+public,st_union,geometry[],False,True,True,True,True,postgis,False
+public,st_voronoilines,"g1 geometry, tolerance double precision, extend_to geometry",False,True,True,True,True,postgis,False
+public,st_voronoipolygons,"g1 geometry, tolerance double precision, extend_to geometry",False,True,True,True,True,postgis,False
+public,st_within,"geom1 geometry, geom2 geometry",False,True,True,True,True,postgis,False
+public,st_wkbtosql,wkb bytea,False,True,True,True,True,postgis,False
+public,st_wkttosql,text,False,True,True,True,True,postgis,False
+public,st_wrapx,"geom geometry, wrap double precision, move double precision",False,True,True,True,True,postgis,False
+public,st_x,geometry,False,True,True,True,True,postgis,False
+public,st_xmax,box3d,False,True,True,True,True,postgis,False
+public,st_xmin,box3d,False,True,True,True,True,postgis,False
+public,st_y,geometry,False,True,True,True,True,postgis,False
+public,st_ymax,box3d,False,True,True,True,True,postgis,False
+public,st_ymin,box3d,False,True,True,True,True,postgis,False
+public,st_z,geometry,False,True,True,True,True,postgis,False
+public,st_zmax,box3d,False,True,True,True,True,postgis,False
+public,st_zmflag,geometry,False,True,True,True,True,postgis,False
+public,st_zmin,box3d,False,True,True,True,True,postgis,False
+public,staff_help_request_events,p_request_id uuid,True,False,True,False,False,,True
+public,staff_list_blog_submissions,,True,False,True,False,False,,True
+public,staff_list_profiles,,True,False,True,False,False,,True
+public,staff_list_safety_reports,p_report_id uuid,True,False,True,False,False,,True
+public,staff_list_sop_chunks,p_include_withdrawn boolean,True,False,True,False,False,,True
+public,submit_blog_post,"p_title text, p_body text, p_tags text[], p_is_anonymous boolean",True,False,True,False,False,,True
+public,submit_safety_report,"p_target_type text, p_target_id uuid, p_reason text",True,False,True,False,False,,True
+public,subvector,"halfvec, integer, integer",False,True,True,True,True,vector,False
+public,subvector,"vector, integer, integer",False,True,True,True,True,vector,False
+public,sum,halfvec,False,True,True,True,True,vector,False
+public,sum,vector,False,True,True,True,True,vector,False
+public,text,geometry,False,True,True,True,True,postgis,False
+public,transition_help_request,"p_request_id uuid, p_next_status text, p_expected_status text",True,False,True,False,False,,True
+public,unblock_user,p_blocked_id uuid,True,False,True,False,False,,True
+public,unlockrows,text,False,True,True,True,True,postgis,False
+public,update_my_profile,"p_full_name text, p_opted_in boolean, p_available boolean, p_lat double precision, p_lng double precision, p_withdraw_location boolean",True,False,True,False,False,,True
+public,updategeometrysrid,"catalogn_name character varying, schema_name character varying, table_name character varying, column_name character varying, new_srid_in integer",False,True,True,True,True,postgis,False
+public,updategeometrysrid,"character varying, character varying, character varying, integer",False,True,True,True,True,postgis,False
+public,updategeometrysrid,"character varying, character varying, integer",False,True,True,True,True,postgis,False
+public,vector,"vector, integer, boolean",False,True,True,True,True,vector,False
+public,vector_accum,"double precision[], vector",False,True,True,True,True,vector,False
+public,vector_add,"vector, vector",False,True,True,True,True,vector,False
+public,vector_avg,double precision[],False,True,True,True,True,vector,False
+public,vector_cmp,"vector, vector",False,True,True,True,True,vector,False
+public,vector_combine,"double precision[], double precision[]",False,True,True,True,True,vector,False
+public,vector_concat,"vector, vector",False,True,True,True,True,vector,False
+public,vector_dims,halfvec,False,True,True,True,True,vector,False
+public,vector_dims,vector,False,True,True,True,True,vector,False
+public,vector_eq,"vector, vector",False,True,True,True,True,vector,False
+public,vector_ge,"vector, vector",False,True,True,True,True,vector,False
+public,vector_gt,"vector, vector",False,True,True,True,True,vector,False
+public,vector_in,"cstring, oid, integer",False,True,True,True,True,vector,False
+public,vector_l2_squared_distance,"vector, vector",False,True,True,True,True,vector,False
+public,vector_le,"vector, vector",False,True,True,True,True,vector,False
+public,vector_lt,"vector, vector",False,True,True,True,True,vector,False
+public,vector_mul,"vector, vector",False,True,True,True,True,vector,False
+public,vector_ne,"vector, vector",False,True,True,True,True,vector,False
+public,vector_negative_inner_product,"vector, vector",False,True,True,True,True,vector,False
+public,vector_norm,vector,False,True,True,True,True,vector,False
+public,vector_out,vector,False,True,True,True,True,vector,False
+public,vector_recv,"internal, oid, integer",False,True,True,True,True,vector,False
+public,vector_send,vector,False,True,True,True,True,vector,False
+public,vector_spherical_distance,"vector, vector",False,True,True,True,True,vector,False
+public,vector_sub,"vector, vector",False,True,True,True,True,vector,False
+public,vector_to_float4,"vector, integer, boolean",False,True,True,True,True,vector,False
+public,vector_to_halfvec,"vector, integer, boolean",False,True,True,True,True,vector,False
+public,vector_to_sparsevec,"vector, integer, boolean",False,True,True,True,True,vector,False
+public,vector_typmod_in,cstring[],False,True,True,True,True,vector,False
+public,withdraw_sop_chunk,p_chunk_id uuid,True,False,True,False,False,,True
+public,write_hospital_cache,"p_key text, p_payload jsonb",True,False,True,True,False,,True
+storage,allow_any_operation,expected_operations text[],False,True,True,True,True,,False
+storage,allow_only_operation,expected_operation text,False,True,True,True,True,,False
+storage,can_insert_object,"bucketid text, name text, owner uuid, metadata jsonb",False,True,True,True,True,,False
+storage,delete_lifecycle_objects,object_ids uuid[],False,False,False,True,False,,False
+storage,enforce_bucket_lifecycle_service_role,,False,True,True,True,True,,False
+storage,enforce_bucket_name_length,,False,True,True,True,True,,False
+storage,enforce_versioning_status_transition,,False,True,True,True,True,,False
+storage,extension,name text,False,True,True,True,True,,False
+storage,filename,name text,False,True,True,True,True,,False
+storage,foldername,name text,False,True,True,True,True,,False
+storage,get_common_prefix,"p_key text, p_prefix text, p_delimiter text",False,True,True,True,True,,False
+storage,get_size_by_bucket,"noncurrent_versions text, delete_markers text",False,True,True,True,True,,False
+storage,list_multipart_uploads_with_delimiter,"bucket_id text, prefix_param text, delimiter_param text, max_keys integer, next_key_token text, next_upload_token text, raw_prefix_param text",False,True,True,True,True,,False
+storage,list_objects_with_delimiter,"_bucket_id text, prefix_param text, delimiter_param text, max_keys integer, start_after text, next_token text, sort_order text, noncurrent_versions text, delete_markers text, next_token_archived_at timestamp with time zone, next_token_version text",False,True,True,True,True,,False
+storage,operation,,False,True,True,True,True,,False
+storage,protect_active_lifecycle_states,,True,False,False,False,False,,False
+storage,protect_bucket_control_columns,,False,True,True,True,True,,False
+storage,protect_delete,,False,True,True,True,True,,False
+storage,reconcile_lifecycle_state,"target_bucket_id text, policy_changed boolean",True,False,False,True,False,,False
+storage,search,"prefix text, bucketname text, limits integer, levels integer, offsets integer, search text, sortcolumn text, sortorder text, noncurrent_versions text, delete_markers text",False,True,True,True,True,,False
+storage,search_by_timestamp,"p_prefix text, p_bucket_id text, p_limit integer, p_level integer, p_start_after text, p_sort_order text, p_sort_column text, p_sort_column_after text, noncurrent_versions text, delete_markers text, p_start_after_version text",False,True,True,True,True,,False
+storage,search_v2,"prefix text, bucket_name text, limits integer, levels integer, start_after text, sort_order text, sort_column text, sort_column_after text, noncurrent_versions text, delete_markers text, start_after_archived_at timestamp with time zone, start_after_version text, start_after_is_continuation boolean",False,True,True,True,True,,False
+storage,update_updated_at_column,,False,True,True,True,True,,False
+storage,wake_lifecycle_state,,True,False,False,False,False,,False

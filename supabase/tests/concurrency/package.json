@@ -1,0 +1,7 @@
+{
+  "name": "marhampattii-db-concurrency",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node run.mjs" },
+  "dependencies": { "pg": "8.16.3" }
+}

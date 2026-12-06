@@ -20,3 +20,8 @@ ai-service/models/*
 .model-download*.log
 .wrapper-direct*.log
 ai-service/.hf-download*.log
+supabase/.env.test
+
+supabase/backups/
+
+supabase/.temp/
